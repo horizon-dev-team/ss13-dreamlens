@@ -169,5 +169,13 @@
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/horizon-dev-team/ss13-dreamlens.git"
+  },
+  "homepage": "https://github.com/horizon-dev-team/ss13-dreamlens",
+  "bugs": {
+    "url": "https://github.com/horizon-dev-team/ss13-dreamlens/issues"
+  }
 }
