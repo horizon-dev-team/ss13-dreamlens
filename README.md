@@ -1,7 +1,3 @@
-# SS13 DreamLens 0.1.5
-
-VS Code extension for SS13/BYOND projects. Adds resource-aware features alongside your existing DreamMaker language extension (SpacemanDMM). No dependencies, network requests or game compilation required.
-
 # SS13 DreamLens
 
 **Explore your DreamMaker codebase visually, directly in Visual Studio Code.**
@@ -21,6 +17,9 @@ Developed by **Horizon-Dev-Team**.
 - Preview sprites directly by hovering over variables in your DM code.
 - View sprite dimensions, directions, and animation frames.
 - Preview left-hand and right-hand sprites through `lefthand_file`, `righthand_file`, and `inhand_icon_state`.
+- Compare both hand sprites side by side when hovering over `inhand_icon_state`, with DMI paths above and hand labels below.
+
+![Inline sprite preview of a fire axe in DreamMaker code](media/screenshots/inline-preview.png)
 
 ### Object Inspector
 - Explore statically resolved object properties.
@@ -28,6 +27,8 @@ Developed by **Horizon-Dev-Team**.
 - Inspect inheritance chains.
 - Navigate directly to variable declarations.
 - Preview object sprites without leaving your code editor.
+
+![Object Inspector showing inherited variables and the appearance of a flare](media/screenshots/object-inspector.png)
 
 ### Asset Browser
 - Browse all discovered DMI assets in a dedicated sidebar.
@@ -40,6 +41,8 @@ Developed by **Horizon-Dev-Team**.
 - Switch between sprite directions.
 - Play animations and inspect individual frames.
 - Copy icon state names.
+
+![Asset Browser and DMI Viewer showing the states of boxes.dmi](media/screenshots/dmi-viewer.png)
 
 ### Asset Diagnostics
 - Detect missing icon files.

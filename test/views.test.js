@@ -160,7 +160,13 @@ test('hand file hover shows only its matching DMI and inherited state, never ope
 test('inhand state hover resolves both inherited and local files with ordered labels',async()=>{
  const f=handHoverFixture(`/obj/item/base\n\tlefthand_file = 'icons/left.dmi'\n\trighthand_file = 'icons/old.dmi'\n/obj/item/base/child\n\tinhand_icon_state = "held"\n\trighthand_file = 'icons/right.dmi'`);
  const h=await f.hover(4);assert.deepEqual(f.calls,[[abs('icons','left.dmi'),'held'],[abs('icons','right.dmi'),'held']]);
- assert.match(h.contents.value,/\*\*Left hand\*\*[\s\S]*!\[Left hand sprite\][\s\S]*\*\*Right hand\*\*[\s\S]*!\[Right hand sprite\]/);
+ const rows=h.contents.value.split('\n').filter(line=>line.startsWith('| '));
+ assert.equal(rows.length,5);
+ assert.equal(rows[0], '| icons/left\\.dmi | icons/right\\.dmi |');
+ assert.equal(rows[1], '| :---: | :---: |');
+ assert.match(rows[2], /!\[Left hand sprite\].*\| !\[Right hand sprite\]/);
+ assert.equal(rows[3], '| **Left hand** | **Right hand** |');
+ assert.match(rows[4], /32 × 32 px · 4 directions · 1 frames.*32 × 32 px · 4 directions · 1 frames/);
  assert.equal(await f.hover(4,0),undefined);
  assert.ok(!h.contents.value.includes('command:'));
 });

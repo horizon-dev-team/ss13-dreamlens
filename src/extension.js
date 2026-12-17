@@ -52,11 +52,21 @@ class Studio{
   const valid=previews.filter(Boolean);if(!valid.length)return;
   const md=new vscode.MarkdownString();
   md.appendMarkdown(`**${escapeMd(state)}** · \`inhand_icon_state\`\n\n`);
-  for(const {side,relative,meta,found,thumbnail} of valid){
-   md.appendMarkdown(`**${side}**\n\n`);
-   md.appendMarkdown(`\`${relative.replace(/`/g,'\\`')}\`\n\n`);
-   md.appendMarkdown(`${meta.width} × ${meta.height} px · ${found.dirs} directions · ${found.frames} frames\n\n`);
-   md.appendMarkdown(`![${side} sprite](${vscode.Uri.file(thumbnail).toString()})\n\n`);
+  if(valid.length===2){
+   // Native Markdown tables keep the two hand sprites aligned in VS Code's hover.
+   const row=cells=>`| ${cells.join(' | ')} |\n`;
+   md.appendMarkdown(row(valid.map(p=>escapeMd(p.relative)))+
+    row(valid.map(()=>':---:'))+
+    row(valid.map(p=>`![${p.side} sprite](${vscode.Uri.file(p.thumbnail).toString()})`))+
+    row(valid.map(p=>`**${p.side}**`))+
+    row(valid.map(({meta,found})=>`${meta.width} × ${meta.height} px · ${found.dirs} directions · ${found.frames} frames`))+'\n');
+  }else{
+   for(const {side,relative,meta,found,thumbnail} of valid){
+    md.appendMarkdown(`**${side}**\n\n`);
+    md.appendMarkdown(`\`${relative.replace(/`/g,'\\`')}\`\n\n`);
+    md.appendMarkdown(`${meta.width} × ${meta.height} px · ${found.dirs} directions · ${found.frames} frames\n\n`);
+    md.appendMarkdown(`![${side} sprite](${vscode.Uri.file(thumbnail).toString()})\n\n`);
+   }
   }
   // Hover only: no preview tab, commands or other UI side effects.
   return new vscode.Hover(md,new vscode.Range(a.line,nameStart,a.line,a.endColumn));
