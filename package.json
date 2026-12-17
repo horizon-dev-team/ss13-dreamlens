@@ -1,0 +1,173 @@
+{
+  "name": "ss13-dreamlens",
+  "displayName": "SS13 DreamLens",
+  "description": "DMI-aware autocomplete, sprite previews, static asset diagnostics and a DreamMaker object inspector for Space Station 13.",
+  "version": "0.1.5",
+  "publisher": "horizon-dev-team",
+  "author": {
+    "name": "horizon-dev-team"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "ss13",
+    "byond",
+    "dreammaker",
+    "dmi",
+    "sprites",
+    "inspector"
+  ],
+  "icon": "media/icon.png",
+  "main": "./src/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "activationEvents": [
+    "onLanguage:dm",
+    "workspaceContains:**/*.dme",
+    "onView:ss13studio.assets"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "ss13studio.rebuildIndex",
+        "title": "Rebuild Object Index",
+        "category": "SS13 DreamLens",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "ss13studio.selectDme",
+        "title": "Select DreamMaker Environment",
+        "category": "SS13 DreamLens"
+      },
+      {
+        "command": "ss13studio.inspectObject",
+        "title": "Inspect Object at Cursor",
+        "category": "SS13 DreamLens"
+      },
+      {
+        "command": "ss13studio.browseAssets",
+        "title": "Search DMI Assets",
+        "category": "SS13 DreamLens",
+        "icon": "$(search)"
+      },
+      {
+        "command": "ss13studio.previewSprite",
+        "title": "Preview DMI",
+        "category": "SS13 DreamLens"
+      },
+      {
+        "command": "ss13studio.findUsages",
+        "title": "Find Static Icon Usages",
+        "category": "SS13 DreamLens"
+      },
+      {
+        "command": "ss13studio.refreshAssets",
+        "title": "Refresh Asset Browser",
+        "category": "SS13 DreamLens",
+        "icon": "$(refresh)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ss13studio",
+          "title": "SS13 DreamLens",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "ss13studio": [
+        {
+          "id": "ss13studio.assets",
+          "name": "DMI Assets",
+          "contextualTitle": "SS13 DreamLens"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "ss13studio.assets",
+        "contents": "Open a BYOND project with a .dme file.\n[Select environment](command:ss13studio.selectDme)\n[Search DMI assets](command:ss13studio.browseAssets)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "ss13studio.browseAssets",
+          "when": "view == ss13studio.assets",
+          "group": "navigation@1"
+        },
+        {
+          "command": "ss13studio.refreshAssets",
+          "when": "view == ss13studio.assets",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "ss13studio.previewSprite",
+          "when": "view == ss13studio.assets && viewItem == dmi",
+          "group": "inline"
+        },
+        {
+          "command": "ss13studio.findUsages",
+          "when": "view == ss13studio.assets && viewItem == dmi",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "ss13studio.previewSprite",
+          "when": "resourceExtname == .dmi",
+          "group": "navigation@30"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "ss13studio.inspectObject",
+          "when": "resourceExtname == .dm",
+          "group": "navigation@30"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SS13 DreamLens",
+      "properties": {
+        "ss13studio.diagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show warnings for statically missing icons and icon states in open DM files."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check src/extension.js && node --check src/dm.js && node --check src/dmi.js && node --check src/index-worker.js && node --check src/views.js",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "files": [
+    "src/**",
+    "media/**",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ]
+}
