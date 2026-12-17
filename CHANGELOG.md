@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.6
+
+- Display both in-hand sprite previews side by side when hovering over `inhand_icon_state`, with DMI paths above and hand labels below.
+- Preserve single-hand previews and omit missing or unresolved sprites without falling back to `icon_state`.
+- Update the README with feature screenshots.
+
 ## 0.1.5
 
 - Hover-only thumbnails for `lefthand_file` and `righthand_file`, using only the corresponding DMI and statically resolved `inhand_icon_state`. No fallback or sample sprite.

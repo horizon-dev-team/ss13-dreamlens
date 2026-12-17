@@ -2,7 +2,7 @@
   "name": "ss13-dreamlens",
   "displayName": "SS13 DreamLens",
   "description": "DMI-aware autocomplete, sprite previews, static asset diagnostics and a DreamMaker object inspector for Space Station 13.",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "publisher": "horizon-dev-team",
   "author": {
     "name": "horizon-dev-team"
